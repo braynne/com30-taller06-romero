@@ -1,0 +1,25 @@
+<section class="detalle">
+  <h2>Detalle del producto</h2>
+
+  @if (cargando()) {
+    <p class="estado">Cargando…</p>
+  } @else if (mensajeError()) {
+    <p class="error">{{ mensajeError() }}</p>
+  } @else if (producto(); as producto) {
+    <dl>
+      <dt>Id</dt>
+      <dd>{{ producto.id }}</dd>
+      <dt>Producto</dt>
+      <dd>{{ producto.title }}</dd>
+      <dt>Precio</dt>
+      <dd>${{ producto.price }}</dd>
+      <dt>Stock</dt>
+      <dd>{{ producto.stock }}</dd>
+    </dl>
+    @if (producto.stock < 10) {
+      <p class="aviso">Reponer</p>
+    }
+  }
+
+  <a routerLink="/mercado">Volver al mercado</a>
+</section>

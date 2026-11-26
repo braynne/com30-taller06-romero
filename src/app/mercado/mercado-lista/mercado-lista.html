@@ -1,0 +1,65 @@
+<section class="mercado">
+  <h2>Productos · groceries</h2>
+
+  <div class="controles">
+    <label>
+      Buscar
+      <input
+        type="search"
+        [value]="servicio.q()"
+        (input)="cambiarQ($event)"
+        placeholder="pepper"
+        autocomplete="off"
+      />
+    </label>
+    <label>
+      Ordenar por
+      <select [value]="servicio.campoOrden()" (change)="cambiarCampo($event)">
+        <option value="">Sin orden</option>
+        <option value="price">Precio</option>
+        <option value="title">Título</option>
+        <option value="stock">Stock</option>
+      </select>
+    </label>
+    <label>
+      Sentido
+      <select [value]="servicio.sentido()" (change)="cambiarSentido($event)">
+        <option value="asc">Ascendente</option>
+        <option value="desc">Descendente</option>
+      </select>
+    </label>
+    <label>
+      Límite (0 = todos)
+      <input type="number" min="0" [value]="servicio.limite()" (input)="cambiarLimite($event)" />
+    </label>
+    <button type="button" (click)="limpiar()">Limpiar</button>
+  </div>
+
+  @if (servicio.listado.isLoading() && !servicio.listado.hasValue()) {
+    <p class="estado">Cargando…</p>
+  } @else if (servicio.listado.status() === 'error') {
+    <p class="error">{{ servicio.listado.error()?.message }}</p>
+  } @else if (servicio.productos().length === 0) {
+    <p class="vacio">No hay productos para «{{ servicio.q() }}».</p>
+  } @else {
+    <p class="resumen">
+      {{ servicio.total() }} productos ·
+      <strong>{{ servicio.reponer().length }} para reponer</strong> (stock &lt; 10):
+      @for (producto of servicio.reponer(); track producto.id) {
+        <span class="aviso">{{ producto.title }} ({{ producto.stock }})</span>
+      }
+    </p>
+
+    <ol class="productos">
+      @for (producto of servicio.productos(); track producto.id) {
+        <li>
+          <a [routerLink]="['/mercado', producto.id]">{{ producto.title }}</a>
+          · ${{ producto.price }} · stock {{ producto.stock }}
+          @if (producto.stock < 10) {
+            <span class="etiqueta">Reponer</span>
+          }
+        </li>
+      }
+    </ol>
+  }
+</section>

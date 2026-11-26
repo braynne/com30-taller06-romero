@@ -1,0 +1,90 @@
+.mercado {
+  padding: 1rem 1.25rem;
+  border: 1px solid #f2c98a;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.mercado h2 {
+  margin-top: 0;
+  color: #7a4b00;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.controles label {
+  display: flex;
+  flex-direction: column;
+  color: #52606d;
+  font-size: 0.85rem;
+}
+
+.controles input,
+.controles select {
+  min-width: 130px;
+  padding: 0.35rem;
+  font: inherit;
+}
+
+.controles button {
+  padding: 0.4rem 0.8rem;
+  background: #7a4b00;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.estado,
+.vacio {
+  color: #52606d;
+  font-weight: 600;
+}
+
+.error {
+  padding: 0.8rem;
+  border-left: 4px solid #d64545;
+  background: #fff1f1;
+  color: #8a1c1c;
+  font-weight: 700;
+}
+
+.resumen {
+  color: #243b53;
+}
+
+.aviso {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #ffe1b3;
+  color: #7a4b00;
+  font-size: 0.8rem;
+}
+
+.productos {
+  padding-left: 1.4rem;
+}
+
+.productos li {
+  margin-bottom: 0.3rem;
+}
+
+.productos a {
+  color: #7a4b00;
+  font-weight: 600;
+}
+
+.etiqueta {
+  margin-left: 0.4rem;
+  color: #a4262c;
+  font-size: 0.8rem;
+  font-weight: 700;
+}

@@ -22,5 +22,10 @@ export const routes: Routes = [
     title: 'Parcial 2 · Detalle',
     component: Parcial2Detalle,
   },
+  {
+    path: 'mercado',
+    title: 'Mercado · Productos',
+    loadChildren: () => import('./mercado/mercado.routes').then((m) => m.MERCADO_ROUTES),
+  },
   { path: '**', title: 'Página no encontrada', component: NoEncontrado },
 ];
