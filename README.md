@@ -147,3 +147,36 @@ muestra `@empty`; `/ordenes/1` muestra la orden R01 con el menú activo;
 `/ordenes/99` muestra el mensaje dentro del detalle; `/reportes` cae en la 404;
 el alta `EQ-1013` navega a `/ordenes/13` y deja 13 registros y 6 pendientes; y
 `/estadisticas` descarga un `chunk-….js` nuevo solo en el primer ingreso.
+
+## Taller 09 · Mercado con HttpClient
+
+La sección `/mercado` se carga con `loadChildren` y opera los productos
+`groceries` de `https://dummyjson.com` a través de `MercadoService`, la única
+puerta HTTP. Ningún componente inyecta `HttpClient`; `app.config.ts` registra
+`provideHttpClient()`.
+
+| Ruta            | Vista           | Petición o parámetro                                    |
+| --------------- | --------------- | ------------------------------------------------------- |
+| `/mercado`      | `MercadoLista`  | `GET` con `httpResource`; `?q`, `sortBy`, `order`, `limit` |
+| `/mercado/:id`  | `MercadoDetalle`| `GET /products/:id` tipado; 404 como mensaje           |
+
+El listado distingue cargando, error, vacío y datos. El contador «Reponer» usa
+un `computed` con la condición estricta `stock < 10`. La búsqueda y el orden
+viajan como `params` de `httpResource`, y el detalle usa `get<Producto>` con
+`catchError` para convertir el 404 en un mensaje legible.
+
+El alta (`POST /products/add`), el cambio (`PATCH /products/:id`) y la
+eliminación (`DELETE /products/:id`) actualizan el estado local con la respuesta
+del servidor mediante `tap` y `listado.update(...)`; una recarga vuelve a los
+datos originales porque la API simula las escrituras.
+
+### Casos de prueba del Taller 09
+
+C1: 27 productos y Apple · $1.99 · stock 8. C2: 3 para reponer (Apple, Eggs y
+Green Chili Pepper); Cooking Oil (10) no entra. C3: «pepper» devuelve 2. C4:
+«zzz» muestra el vacío, no un error. C5: precio descendente con límite 3 deja
+Protein Powder 19.99, Fish Steak 14.99 y Beef Steak 12.99. C6: `/mercado/26`
+muestra Green Chili Pepper con stock 3 y «Reponer». C7: `/mercado/999` muestra
+el 404 como mensaje. C8: el alta de Guayaba devuelve id 195 y deja 28 productos.
+C9: Apple pasa a stock 20 y «Reponer» queda en 2. C10: eliminar Water devuelve
+`isDeleted: true` y el listado vuelve a 27.
