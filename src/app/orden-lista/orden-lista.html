@@ -1,79 +1,72 @@
 <app-orden-busqueda />
 
 <section>
-  <div class="encabezado-lista">
-    <h2>Órdenes registradas</h2>
-    <p class="contadores">
-      <span>Total: {{ total() }}</span>
-      <span>Pendientes: {{ pendientes() }}</span>
-      <span>Mostradas: {{ visibles().length }}</span>
-    </p>
-  </div>
+	<div class="encabezado-lista">
+		<h2>Órdenes registradas</h2>
+		<p class="contadores">
+			<span>Total: {{ total() }}</span>
+			<span>Pendientes: {{ pendientes() }}</span>
+			<span>Mostradas: {{ visibles().length }}</span>
+		</p>
+	</div>
 
-  <nav class="filtros" aria-label="Filtrar por estado">
-    @for (filtro of filtros; track filtro.valor) {
-      <a
-        [routerLink]="['/ordenes']"
-        [queryParams]="filtro.valor ? { estado: filtro.valor } : {}"
-        [class.activo]="estado() === filtro.valor"
-      >
-        {{ filtro.texto }}
-      </a>
-    }
-  </nav>
+	<nav class="filtros" aria-label="Filtrar por estado">
+		@for (filtro of filtros; track filtro.valor) {
+		<a [routerLink]="['/ordenes']" [queryParams]="filtro.valor ? { estado: filtro.valor } : {}"
+			[class.activo]="estado() === filtro.valor">
+			{{ filtro.texto }}
+		</a>
+		}
+	</nav>
 
-  @for (orden of visibles(); track orden.id) {
-    <article class="orden" [class.finalizada]="orden.estado === 'Finalizada'">
-      <div class="orden-cabecera">
-        <h3>{{ orden.codigoEquipo }} · {{ orden.equipo }}</h3>
-        <span
-          class="estado"
-          [class.pendiente]="orden.estado === 'Pendiente'"
-          [class.en-proceso]="orden.estado === 'En proceso'"
-          [class.finalizada]="orden.estado === 'Finalizada'"
-        >
-          {{ orden.estado }}
-        </span>
-      </div>
+	@for (orden of visibles(); track orden.id) {
+	<article class="orden" [class.finalizada]="orden.estado === 'Finalizada'">
+		<div class="orden-cabecera">
+			<h3>{{ orden.codigoEquipo }} · {{ orden.equipo }}</h3>
+			<span class="estado" [class.pendiente]="orden.estado === 'Pendiente'"
+				[class.en-proceso]="orden.estado === 'En proceso'" [class.finalizada]="orden.estado === 'Finalizada'">
+				{{ orden.estado }}
+			</span>
+		</div>
 
-      <p class="meta">{{ orden.tipo }} · {{ orden.tecnico }} · Prioridad {{ orden.prioridad }}</p>
-      <p class="meta">{{ orden.fechaInicio }} → {{ orden.fechaFin }}</p>
-      <p class="descripcion">{{ orden.descripcion }}</p>
+		<p class="meta">{{ orden.tipo }} · {{ orden.tecnico }} · Prioridad {{ orden.prioridad }}</p>
+		<p class="meta">{{ orden.fechaInicio }} → {{ orden.fechaFin }}</p>
+		<p class="descripcion">{{ orden.descripcion }}</p>
 
-      <ul class="tareas">
-        @for (tarea of orden.tareas; track tarea) {
-          <li>
-            {{ tarea.descripcion }}
-            <span>{{ tarea.horasEstimadas }} h</span>
-          </li>
-        }
-      </ul>
+		<ul class="tareas">
+			@for (tarea of orden.tareas; track tarea) {
+			<li>
+				{{ tarea.descripcion }}
+				<span>{{ tarea.horasEstimadas }} h</span>
+			</li>
+			}
+		</ul>
 
-      <div class="acciones-orden">
-        <a class="detalle" [routerLink]="['/ordenes', orden.id]">Ver detalle</a>
-        <label [for]="'estado-' + orden.id">Estado</label>
-        <select [id]="'estado-' + orden.id" (change)="cambiarEstado(orden.id, $event)">
-          @for (estado of estados; track estado) {
-            <option [value]="estado" [selected]="estado === orden.estado">
-              {{ estado }}
-            </option>
-          }
-        </select>
+		<div class="acciones-orden">
+			<a class="detalle" [routerLink]="['/ordenes', orden.id]">Ver detalle</a>
+			<label [for]="'estado-' + orden.id">Estado</label>
+			<select [id]="'estado-' + orden.id" (change)="cambiarEstado(orden.id, $event)">
+				@for (estado of estados; track estado) {
+				<option [value]="estado" [selected]="estado === orden.estado">
+					{{ estado }}
+				</option>
+				}
+			</select>
 
-        <button type="button" class="btn-eliminar" (click)="eliminar(orden.id)">Eliminar</button>
-      </div>
-    </article>
-  } @empty {
-    <p class="vacio">No hay órdenes con el estado «{{ estado() }}».</p>
-  }
+			<button type="button" class="btn-eliminar" (click)="eliminar(orden.id)">Eliminar</button>
+		</div>
+	</article>
+	} @empty {
+	<p class="vacio">No hay órdenes con el estado «{{ estado() }}».</p>
+	}
 
-  <a class="alta" [routerLink]="['/ordenes', 'nueva']">+ Registrar una orden</a>
+	<a class="alta" [routerLink]="['/ordenes', 'nueva']">+ Registrar una orden</a>
 
-  @defer (on interaction) {
-    <app-resumen />
-  } @placeholder (minimum 500ms) {
-    <button type="button" class="btn-resumen">Ver resumen de la gestión</button>
-  } @loading (minimum 200ms) {
-    <p class="cargando">Cargando resumen…</p>
-  }
+	@defer (on interaction) {
+	<app-resumen />
+	} @placeholder (minimum 500ms) {
+	<button type="button" class="btn-resumen">Ver resumen de la gestión</button>
+	} @loading (minimum 200ms) {
+	<p class="cargando">Cargando resumen…</p>
+	}
 </section>

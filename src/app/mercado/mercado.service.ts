@@ -1,6 +1,6 @@
-import { HttpClient, HttpErrorResponse, httpResource } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { catchError, Observable, tap, throwError } from 'rxjs';
+import { HttpClient, HttpErrorResponse, httpResource } from "@angular/common/http";
+import { computed, inject, Injectable, signal } from "@angular/core";
+import { catchError, Observable, tap, throwError } from "rxjs";
 import {
 	CampoOrden,
 	Producto,
@@ -8,24 +8,24 @@ import {
 	RespuestaEliminacion,
 	RespuestaProductos,
 	SentidoOrden,
-} from './producto';
+} from "./producto";
 
-export const URL_BASE = 'https://dummyjson.com/products';
+export const URL_BASE = "https://dummyjson.com/products";
 
 /** Convierte los errores HTTP en mensajes legibles para el usuario. */
 function mensajeDe(error: HttpErrorResponse): string {
 	if (error.status === 0) {
-		return 'Sin conexión: no se pudo contactar con la API. Revise su red e inténtelo de nuevo.';
+		return "Sin conexión: no se pudo contactar con la API. Revise su red e inténtelo de nuevo.";
 	}
 	if (error.status === 404) {
 		const cuerpo = error.error;
 		const detalle =
 			cuerpo !== null &&
-			typeof cuerpo === 'object' &&
-			'message' in cuerpo &&
-			typeof cuerpo.message === 'string'
+			typeof cuerpo === "object" &&
+			"message" in cuerpo &&
+			typeof cuerpo.message === "string"
 				? cuerpo.message
-				: 'Recurso no encontrado';
+				: "Recurso no encontrado";
 		return `No encontrado (404): ${detalle}`;
 	}
 	if (error.status >= 500) {
@@ -34,14 +34,14 @@ function mensajeDe(error: HttpErrorResponse): string {
 	return `Error ${error.status}: no se pudo completar la petición.`;
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable({ providedIn: "root" })
 export class MercadoService {
 	private readonly http = inject(HttpClient);
 
 	/** Estado de la búsqueda y del orden; httpResource reacciona a estos signals. */
-	readonly q = signal('');
-	readonly campoOrden = signal<CampoOrden | ''>('');
-	readonly sentido = signal<SentidoOrden>('asc');
+	readonly q = signal("");
+	readonly campoOrden = signal<CampoOrden | "">("");
+	readonly sentido = signal<SentidoOrden>("asc");
 	readonly limite = signal(0);
 
 	/** Listado reactivo: usa /search cuando hay texto y /category/groceries si no. */
@@ -56,12 +56,12 @@ export class MercadoService {
 
 		const params: Record<string, string | number> = {
 			limit: this.limite(),
-			select: 'title,price,stock',
+			select: "title,price,stock",
 		};
 		const campo = this.campoOrden();
 		if (campo) {
-			params['sortBy'] = campo;
-			params['order'] = this.sentido();
+			params["sortBy"] = campo;
+			params["order"] = this.sentido();
 		}
 		return { url: `${URL_BASE}/category/groceries`, params };
 	});
@@ -79,7 +79,7 @@ export class MercadoService {
 	readonly mensajeListado = computed(() => {
 		const error = this.listado.error();
 		if (!error) {
-			return '';
+			return "";
 		}
 		return error instanceof HttpErrorResponse ? mensajeDe(error) : error.message;
 	});
@@ -89,7 +89,9 @@ export class MercadoService {
 		return this.http
 			.get<Producto>(`${URL_BASE}/${id}`)
 			.pipe(
-				catchError((error: HttpErrorResponse) => throwError(() => new Error(mensajeDe(error)))),
+				catchError((error: HttpErrorResponse) =>
+					throwError(() => new Error(mensajeDe(error))),
+				),
 			);
 	}
 
@@ -112,7 +114,7 @@ export class MercadoService {
 	}
 
 	/** Cambio de precio o stock con PATCH; se refleja el registro devuelto. */
-	cambiar(id: number, cambios: Partial<Pick<Producto, 'price' | 'stock'>>): Observable<Producto> {
+	cambiar(id: number, cambios: Partial<Pick<Producto, "price" | "stock">>): Observable<Producto> {
 		return this.http.patch<Producto>(`${URL_BASE}/${id}`, cambios).pipe(
 			tap((actualizado) =>
 				this.listado.update((respuesta) =>
@@ -138,7 +140,9 @@ export class MercadoService {
 					respuesta
 						? {
 								...respuesta,
-								products: respuesta.products.filter((producto) => producto.id !== id),
+								products: respuesta.products.filter(
+									(producto) => producto.id !== id,
+								),
 								total: Math.max(0, respuesta.total - 1),
 							}
 						: respuesta,

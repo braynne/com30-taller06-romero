@@ -1,27 +1,27 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { MercadoService } from '../mercado.service';
-import { CampoOrden, Producto, ProductoNuevo, SentidoOrden } from '../producto';
+import { Component, inject, signal } from "@angular/core";
+import { RouterLink } from "@angular/router";
+import { MercadoService } from "../mercado.service";
+import { CampoOrden, Producto, ProductoNuevo, SentidoOrden } from "../producto";
 
 @Component({
-	selector: 'app-mercado-lista',
+	selector: "app-mercado-lista",
 	imports: [RouterLink],
-	styleUrl: './mercado-lista.css',
-	templateUrl: './mercado-lista.html',
+	styleUrl: "./mercado-lista.css",
+	templateUrl: "./mercado-lista.html",
 })
 export class MercadoLista {
 	protected readonly servicio = inject(MercadoService);
 
 	protected readonly ocupado = signal(false);
-	protected readonly mensajeExito = signal('');
-	protected readonly mensajeError = signal('');
+	protected readonly mensajeExito = signal("");
+	protected readonly mensajeError = signal("");
 
 	protected cambiarQ(evento: Event): void {
 		this.servicio.q.set((evento.target as HTMLInputElement).value);
 	}
 
 	protected cambiarCampo(evento: Event): void {
-		this.servicio.campoOrden.set((evento.target as HTMLSelectElement).value as CampoOrden | '');
+		this.servicio.campoOrden.set((evento.target as HTMLSelectElement).value as CampoOrden | "");
 	}
 
 	protected cambiarSentido(evento: Event): void {
@@ -33,9 +33,9 @@ export class MercadoLista {
 	}
 
 	protected limpiar(): void {
-		this.servicio.q.set('');
-		this.servicio.campoOrden.set('');
-		this.servicio.sentido.set('asc');
+		this.servicio.q.set("");
+		this.servicio.campoOrden.set("");
+		this.servicio.sentido.set("asc");
 		this.servicio.limite.set(0);
 		this.limpiarMensajes();
 	}
@@ -45,7 +45,7 @@ export class MercadoLista {
 			title: titulo.trim(),
 			price: Number(precio),
 			stock: Number(stock),
-			category: 'groceries',
+			category: "groceries",
 		};
 
 		if (
@@ -53,7 +53,7 @@ export class MercadoLista {
 			!Number.isFinite(producto.price) ||
 			!Number.isFinite(producto.stock)
 		) {
-			this.mensajeError.set('Complete título, precio y stock con valores numéricos.');
+			this.mensajeError.set("Complete título, precio y stock con valores numéricos.");
 			return;
 		}
 
@@ -65,7 +65,7 @@ export class MercadoLista {
 				this.ocupado.set(false);
 			},
 			error: (error: unknown) => {
-				this.mensajeError.set(error instanceof Error ? error.message : 'Error inesperado.');
+				this.mensajeError.set(error instanceof Error ? error.message : "Error inesperado.");
 				this.ocupado.set(false);
 			},
 		});
@@ -74,7 +74,7 @@ export class MercadoLista {
 	protected cambiarStock(producto: Producto, valor: string): void {
 		const stock = Number(valor);
 		if (!Number.isFinite(stock) || stock < 0) {
-			this.mensajeError.set('El stock debe ser un número mayor o igual que cero.');
+			this.mensajeError.set("El stock debe ser un número mayor o igual que cero.");
 			return;
 		}
 
@@ -88,7 +88,7 @@ export class MercadoLista {
 				this.ocupado.set(false);
 			},
 			error: (error: unknown) => {
-				this.mensajeError.set(error instanceof Error ? error.message : 'Error inesperado.');
+				this.mensajeError.set(error instanceof Error ? error.message : "Error inesperado.");
 				this.ocupado.set(false);
 			},
 		});
@@ -105,14 +105,14 @@ export class MercadoLista {
 				this.ocupado.set(false);
 			},
 			error: (error: unknown) => {
-				this.mensajeError.set(error instanceof Error ? error.message : 'Error inesperado.');
+				this.mensajeError.set(error instanceof Error ? error.message : "Error inesperado.");
 				this.ocupado.set(false);
 			},
 		});
 	}
 
 	private limpiarMensajes(): void {
-		this.mensajeExito.set('');
-		this.mensajeError.set('');
+		this.mensajeExito.set("");
+		this.mensajeError.set("");
 	}
 }

@@ -22,5 +22,5 @@ export interface RespuestaEliminacion {
 	isDeleted: boolean;
 }
 
-export type CampoOrden = 'price' | 'title' | 'stock';
-export type SentidoOrden = 'asc' | 'desc';
+export type CampoOrden = "price" | "title" | "stock";
+export type SentidoOrden = "asc" | "desc";
