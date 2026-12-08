@@ -1,4 +1,4 @@
-# COM30 Talleres 06, 07 y 08 · Órdenes de mantenimiento
+# COM30 Talleres 06 a 10 · Órdenes de mantenimiento
 
 Aplicación Angular para registrar, buscar y gestionar **órdenes de mantenimiento
 de equipos** (escenario E4). El formulario reactivo captura los datos y una
@@ -180,3 +180,36 @@ muestra Green Chili Pepper con stock 3 y «Reponer». C7: `/mercado/999` muestra
 el 404 como mensaje. C8: el alta de Guayaba devuelve id 195 y deja 28 productos.
 C9: Apple pasa a stock 20 y «Reponer» queda en 2. C10: eliminar Water devuelve
 `isDeleted: true` y el listado vuelve a 27.
+
+## Taller 10 · Inventario con acceso restringido
+
+`/taller10` se carga con `loadChildren` y tiene dos rutas: `/taller10/ingreso`
+(Reactive Forms) y `/taller10/inventario` (protegida por `sesionGuard`). El
+ingreso exige usuario y clave de 6 o más caracteres; el servidor devuelve 400
+«Invalid credentials» cuando la clave no corresponde y la vista muestra ese
+mensaje.
+
+`SesionService` guarda una signal privada con el usuario y el token, expone
+`usuario`, `token` y `estaAutenticado` con `computed`, y persiste la sesión en
+`localStorage`. `cerrar()` limpia la signal y el almacenamiento. `authInterceptor`
+se registra con `withInterceptors` y agrega `Authorization: Bearer` solo a las
+rutas `/auth/` distintas de `/auth/login`; un 401 cierra la sesión y navega al
+ingreso con el mensaje del servidor.
+
+El inventario usa `httpResource` con `cache: 'no-store'` para que un F5 vuelva a
+consultar la API; distingue cargando, error, vacío y datos, y calcula el total y
+los productos para reponer (stock < 10) con `computed`. La cabecera muestra el
+nombre del usuario y el botón «Salir».
+
+### Casos de prueba del Taller 10
+
+C1: sin sesión, `/taller10/inventario` redirige a ingreso con `?volver=` y no
+pide `/auth/products`. C2: con 5 caracteres el botón sigue deshabilitado; con 6
+se habilita. C3: `emilys` / `123456` devuelve 400 y «Invalid credentials». C4:
+`emilys` / `emilyspass` entra y muestra «Emily Johnson». C5: 27 productos y
+«Reponer» 3 (Apple, Eggs y Green Chili Pepper), con `Authorization: Bearer`.
+C6: F5 conserva la sesión y los 27 productos. C7: el POST de login no lleva
+`Authorization`. C8: «Salir» borra `localStorage` y el guard vuelve a redirigir.
+C9: con `expiresInMins: 1`, tras el minuto el GET devuelve 401 «Token Expired!»,
+se cierra la sesión y el ingreso muestra el mensaje. C10: `michaelw` muestra
+«Michael Williams» y los mismos 3 productos para reponer.
