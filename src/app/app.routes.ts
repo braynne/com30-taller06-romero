@@ -27,5 +27,10 @@ export const routes: Routes = [
 		title: "Mercado · Productos",
 		loadChildren: () => import("./mercado/mercado.routes").then((m) => m.MERCADO_ROUTES),
 	},
+	{
+		path: "taller10",
+		title: "Taller 10 · Acceso",
+		loadChildren: () => import("./taller10/taller10.routes").then((m) => m.TALLER10_ROUTES),
+	},
 	{ path: "**", title: "Página no encontrada", component: NoEncontrado },
 ];

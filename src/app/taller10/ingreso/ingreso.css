@@ -1,0 +1,85 @@
+.ingreso {
+	max-width: 460px;
+	margin: 2rem auto;
+	padding: 1.25rem 1.5rem;
+	border: 1px solid #b8d4e8;
+	border-radius: 10px;
+	background: #f7fbfe;
+}
+
+.ingreso h2 {
+	margin-top: 0;
+	color: #0b4a6f;
+}
+
+.ayuda {
+	color: #52606d;
+	font-size: 0.9rem;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	margin: 1rem 0;
+}
+
+label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	color: #243b53;
+	font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+	padding: 0.5rem;
+	border: 1px solid #9fb3c8;
+	border-radius: 6px;
+	font: inherit;
+}
+
+.opcion {
+	flex-direction: row;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 400;
+}
+
+button {
+	margin-top: 0.5rem;
+	padding: 0.55rem 0.9rem;
+	border: 0;
+	border-radius: 6px;
+	background: #0b4a6f;
+	color: #fff;
+	cursor: pointer;
+	font: inherit;
+	font-weight: 600;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.error {
+	padding: 0.6rem 0.8rem;
+	border-left: 4px solid #a4262c;
+	background: #fdecec;
+	color: #a4262c;
+	font-weight: 600;
+}
+
+.campo-error {
+	margin: 0 0 0.3rem;
+	color: #a4262c;
+	font-size: 0.85rem;
+}
+
+code {
+	padding: 0 0.2rem;
+	border-radius: 3px;
+	background: #e6f0f7;
+}
