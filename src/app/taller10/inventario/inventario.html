@@ -1,0 +1,41 @@
+<section class="inventario">
+	<header class="cabecera">
+		<div>
+			<h2>Inventario · groceries</h2>
+			<p class="usuario">
+				Sesión de
+				<strong>{{ sesion.usuario()?.firstName }} {{ sesion.usuario()?.lastName }}</strong>
+				<code>{{ sesion.usuario()?.username }}</code>
+			</p>
+		</div>
+		<button type="button" class="salir" (click)="salir()">Salir</button>
+	</header>
+
+	@if (inventario.listado.isLoading()) {
+		<p class="estado">Cargando inventario…</p>
+	} @else if (inventario.listado.status() === "error") {
+		<p class="error">{{ inventario.mensajeError() }}</p>
+	} @else if (inventario.productos().length === 0) {
+		<p class="vacio">No hay productos en el inventario.</p>
+	} @else {
+		<p class="resumen">
+			{{ inventario.total() }} productos ·
+			<strong>{{ inventario.reponer().length }} para reponer</strong> (stock &lt; 10):
+			@for (producto of inventario.reponer(); track producto.id) {
+				<span class="aviso">{{ producto.title }} ({{ producto.stock }})</span>
+			}
+		</p>
+
+		<ol class="productos">
+			@for (producto of inventario.productos(); track producto.id) {
+				<li>
+					<span>{{ producto.title }}</span>
+					· ${{ producto.price }} · stock {{ producto.stock }}
+					@if (producto.stock < 10) {
+						<span class="etiqueta">Reponer</span>
+					}
+				</li>
+			}
+		</ol>
+	}
+</section>
